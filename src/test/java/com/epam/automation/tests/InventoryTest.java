@@ -106,6 +106,18 @@ public void reversepriceSort() {
             "Products are not sorted by price from low to high");
 }
 
+public void AtoZsort() {
+	 InventoryPage invent = new InventoryPage(DriverManager.getDriver());
+	    invent.selectSortOption("Name (A to Z)");
+	List<String> actualNames=invent.productNames();
+	List<String> expectedNames=new ArrayList<>(actualNames);
+	
+	expectedNames.sort(String::compareToIgnoreCase);
+
+	Assert.assertEquals(actualNames, expectedNames,
+			"Products are not sorted by name from A to Z");
+}
+
     
 
 }
